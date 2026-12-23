@@ -41,7 +41,7 @@ img.onload=()=>{
     if(r+g+b>90)all.push([x,y,r,g,b]);
   }
   for(let i=all.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[all[i],all[j]]=[all[j],all[i]]}
-  const sel=all.slice(0,42000),cx=img.width/2,cy=img.height*0.42;
+  const sel=all.slice(0,16000),cx=img.width/2,cy=img.height*0.42;
   pts=sel.map(([x,y,r,g,b])=>{
     const rad=Math.hypot((x-cx)/(img.width/2),(y-cy)/(img.height/2));
     const z=(1-Math.min(rad,1))*150+(r+g+b)/3*0.35-80;
@@ -51,7 +51,7 @@ img.onload=()=>{
   });
   ready=true;
 };
-const codeLines=["import numpy as np","from PIL import Image","","img = Image.open('bouquet.png')","pts, colors = sample(img)   # 42k points","depth = bulge(pts) + light(pts)","","for t in frames:","    cam = rotate(t)","    draw(project(pts, cam), colors)","    butterfly(t)"];
+const codeLines=["import numpy as np","from PIL import Image","","img = Image.open('bouquet.png')","pts, colors = sample(img)   # 16k points","depth = bulge(pts) + light(pts)","","for t in frames:","    cam = rotate(t)","    draw(project(pts, cam), colors)","    butterfly(t)"];
 const codeEl=document.getElementById('code');
 function drawCode(t){
   let chars=Math.floor(t*26),out='';
@@ -87,7 +87,6 @@ function frame(now){
     const persp=950/(950+z);
     proj.push([W/2+(x-cxk)*persp*zoom*scale,H*0.40+(y0-cyk)*persp*zoom*scale,z,p]);
   }
-  proj.sort((a,b)=>b[2]-a[2]);
   const ps=Math.max(2,2.4*devicePixelRatio*zoom*scale);
   for(const [x,y,z,p] of proj){
     if(x<-4||x>W+4||y<-4||y>H+4)continue;
